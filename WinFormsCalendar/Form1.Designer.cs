@@ -57,7 +57,6 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(120, 110);
             panel1.TabIndex = 0;
-            panel1.Paint += panel1_Paint;
             // 
             // label1
             // 
@@ -66,7 +65,6 @@
             label1.Name = "label1";
             label1.Size = new Size(0, 15);
             label1.TabIndex = 2;
-            label1.Click += label1_Click;
             // 
             // label2
             // 
@@ -78,7 +76,6 @@
             label2.Size = new Size(43, 22);
             label2.TabIndex = 3;
             label2.Text = "Mon";
-            label2.Click += label2_Click;
             // 
             // label3
             // 
@@ -90,7 +87,6 @@
             label3.Size = new Size(46, 22);
             label3.TabIndex = 4;
             label3.Text = "Tues";
-            label3.Click += label3_Click;
             // 
             // label4
             // 
@@ -102,7 +98,6 @@
             label4.Size = new Size(42, 22);
             label4.TabIndex = 5;
             label4.Text = "Wed";
-            label4.Click += label4_Click;
             // 
             // label5
             // 
@@ -136,7 +131,6 @@
             label7.Size = new Size(39, 22);
             label7.TabIndex = 8;
             label7.Text = "Sat";
-            label7.Click += label7_Click;
             // 
             // label8
             // 
@@ -148,7 +142,6 @@
             label8.Size = new Size(38, 22);
             label8.TabIndex = 9;
             label8.Text = "Sun";
-            label8.Click += label8_Click;
             // 
             // label9
             // 
@@ -159,9 +152,6 @@
             label9.Size = new Size(187, 78);
             label9.TabIndex = 10;
             label9.Text = "Month";
-            label9.Click += label9_Click;
-            label9.MouseEnter += label9_MouseEnter;
-            label9.MouseLeave += label9_MouseLeave;
             // 
             // Form1
             // 
@@ -180,7 +170,6 @@
             Controls.Add(flowLayoutPanel1);
             Name = "Form1";
             Text = "Form1";
-            Load += Form1_Load;
             flowLayoutPanel1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
