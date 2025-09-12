@@ -5,7 +5,7 @@ namespace WinFormsCalendar
         public Form1()
         {
             InitializeComponent();
-            CreatePanels(30);
+            CreatePanels(35);
         }
 
         //private void CreatePanel()

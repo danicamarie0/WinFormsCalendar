@@ -45,7 +45,7 @@
             flowLayoutPanel1.BorderStyle = BorderStyle.FixedSingle;
             flowLayoutPanel1.Location = new Point(12, 169);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(882, 581);
+            flowLayoutPanel1.Size = new Size(885, 583);
             flowLayoutPanel1.TabIndex = 1;
             // 
             // label1
