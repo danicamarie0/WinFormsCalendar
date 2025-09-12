@@ -36,5 +36,50 @@ namespace WinFormsCalendar
         {
 
         }
+
+        private void panel8_MouseEnter(object sender, EventArgs e)
+        {
+            panel8.BackColor = Color.Aquamarine;
+        }
+
+        private void panel8_MouseLeave(object sender, EventArgs e)
+        {
+            panel8.BackColor = default;
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label9_MouseEnter(object sender, EventArgs e)
+        {
+            label9.ForeColor = Color.Aquamarine;
+        }
+
+        private void label9_MouseLeave(object sender, EventArgs e)
+        {
+            label9.ForeColor = default;
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void CreatePanel()
+        {
+
+        }
     }
 }
