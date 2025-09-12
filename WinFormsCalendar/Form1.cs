@@ -29,6 +29,13 @@ namespace WinFormsCalendar
                 panel.BorderStyle = BorderStyle.FixedSingle;
                 panel.Size = new Size(120, 110);
                 flowLayoutPanel1.Controls.Add(panel);
+
+                Label label = new Label();
+                label.Size = new Size(43, 22);
+                label.Text = i.ToString();
+                label.Font = new Font("Smack Boom", 11);
+                label.Location = new Point(90, 10);
+                panel.Controls.Add(label);
             }
         }
     }
