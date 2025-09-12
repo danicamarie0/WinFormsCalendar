@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             flowLayoutPanel1 = new FlowLayoutPanel();
-            panel1 = new Panel();
             label1 = new Label();
             label2 = new Label();
             label3 = new Label();
@@ -39,24 +38,15 @@
             label7 = new Label();
             label8 = new Label();
             label9 = new Label();
-            flowLayoutPanel1.SuspendLayout();
             SuspendLayout();
             // 
             // flowLayoutPanel1
             // 
-            flowLayoutPanel1.Controls.Add(panel1);
+            flowLayoutPanel1.BorderStyle = BorderStyle.FixedSingle;
             flowLayoutPanel1.Location = new Point(12, 169);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Size = new Size(882, 581);
             flowLayoutPanel1.TabIndex = 1;
-            // 
-            // panel1
-            // 
-            panel1.BorderStyle = BorderStyle.FixedSingle;
-            panel1.Location = new Point(3, 3);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(120, 110);
-            panel1.TabIndex = 0;
             // 
             // label1
             // 
@@ -170,7 +160,6 @@
             Controls.Add(flowLayoutPanel1);
             Name = "Form1";
             Text = "Form1";
-            flowLayoutPanel1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -186,7 +175,6 @@
         private Label label6;
         private Label label7;
         private Label label8;
-        private Panel panel1;
         private Label label9;
     }
 }
