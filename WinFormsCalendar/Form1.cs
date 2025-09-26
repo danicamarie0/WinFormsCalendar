@@ -6,8 +6,6 @@ namespace WinFormsCalendar
         public Form1()
         {
             InitializeComponent();
-            nextButton.Click += nextButton_Click;
-            previousButton.Click += previousButton_Click;
             UpdateMonthLabel();
             CreatePanelsForMonth(currentMonth);
         }
