@@ -85,6 +85,11 @@ namespace WinFormsCalendar
         {
             this.Cursor = Cursors.Default;
         }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
 

@@ -142,11 +142,13 @@
             // 
             label9.AutoSize = true;
             label9.Font = new Font("Sweet Cupcake alt demo", 48F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label9.ForeColor = SystemColors.ControlText;
             label9.Location = new Point(562, 18);
             label9.Name = "label9";
             label9.Size = new Size(187, 78);
             label9.TabIndex = 10;
             label9.Text = "Month";
+            label9.Click += label9_Click;
             // 
             // nextButton
             // 
