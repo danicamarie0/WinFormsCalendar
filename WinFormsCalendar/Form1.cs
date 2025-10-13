@@ -3,77 +3,138 @@ namespace WinFormsCalendar
     public partial class Form1 : Form
     {
         private DateTime currentMonth = DateTime.Today;
+        private CalendarManager calendar = new CalendarManager();
+        private List<Panel> dayPanels = new List<Panel>();
+
         public Form1()
         {
             InitializeComponent();
+            CreateDayPanels();
             UpdateMonthLabel();
-            CreatePanelsForMonth(currentMonth);
+            UpdatePanelsForMonth(currentMonth);
         }
 
-        private Panel CreateDayPanels(int day)
+        private void CreateDayPanels()
         {
-            Panel panel = new Panel();
-            panel.BorderStyle = BorderStyle.FixedSingle;
-            panel.Size = new Size(120, 110);
-            panel.Margin = new Padding(5);
+            flowLayoutPanel1.Controls.Clear();
+            dayPanels.Clear();
 
-            if (day > 0)
+            for (int i = 0; i < 35; i++)
             {
-                Label label = new Label();
-                label.Text = day.ToString();
-                label.Font = new Font("Smack Boom", 11);
-                label.AutoSize = true;
-                label.Location = new Point(5, 5);
+                Panel panel = new Panel();
+                panel.BorderStyle = BorderStyle.FixedSingle;
+                panel.Size = new Size(120, 110);
+                panel.Margin = new Padding(5);
 
-                panel.Controls.Add(label);
+
+                Label labelDay = new Label();
+                labelDay.Name = "labelDay";
+                labelDay.Font = new Font("Smack Boom", 11);
+                labelDay.AutoSize = true;
+                labelDay.Location = new Point(5, 5);
+                panel.Controls.Add(labelDay);
+
+                Panel notesPreviewPanel = new Panel();
+                notesPreviewPanel.Name = "notesPreview";
+                notesPreviewPanel.Location = new Point(5, 25);
+                notesPreviewPanel.Size = new Size(110, 80);
+                notesPreviewPanel.AutoScroll = true;
+                panel.Controls.Add(notesPreviewPanel);
+
+                int panelIndex = i;
+                panel.Click += (s, e) =>
+                {
+                    Label dayLabel = panel.Controls["labelDay"] as Label;
+                    if (!string.IsNullOrEmpty(dayLabel.Text))
+                    {
+                        int day = int.Parse(dayLabel.Text);
+                        DateTime noteDate = new DateTime(currentMonth.Year, currentMonth.Month, day);
+                        using (NoteForm nf = new NoteForm(noteDate, calendar))
+                        {
+                            nf.ShowDialog();
+                            UpdatePanelsForMonth(currentMonth);
+                        }
+                    }
+                };
+
+                flowLayoutPanel1.Controls.Add(panel);
+                dayPanels.Add(panel);
             }
-            return panel;
-
         }
+                
 
         private void UpdateMonthLabel()
         {
             label9.Text = currentMonth.ToString("MMMM yyyy");
         }
 
-        private void CreatePanelsForMonth(DateTime month)
+        private void UpdatePanelsForMonth(DateTime month)
         {
-            flowLayoutPanel1.Controls.Clear();
-
             DateTime firstDay = new DateTime(month.Year, month.Month, 1);
             int daysInMonth = DateTime.DaysInMonth(month.Year, month.Month);
             int startDayOfWeek = (int)firstDay.DayOfWeek;
 
-            for (int i = 0; i < startDayOfWeek; i++)
+            for (int i = 0; i < 35; i++)
             {
-                flowLayoutPanel1.Controls.Add(CreateDayPanels(0));
-            }
+                Panel panel = dayPanels[i];
+                Label labelDay = panel.Controls["labelDay"] as Label;
+                Panel notesPreviewPanel = panel.Controls["notesPreview"] as Panel;
 
-            for (int day = 1; day <= daysInMonth; day++)
-            {
-                flowLayoutPanel1.Controls.Add(CreateDayPanels(day));
-            }
+                notesPreviewPanel.Controls.Clear(); // clear old previews
 
-            int totalPanels = startDayOfWeek + daysInMonth;
-            for (int i = totalPanels; i < 35; i++)
-            {
-                flowLayoutPanel1.Controls.Add(CreateDayPanels(0));
+                int dayNumber = i - startDayOfWeek + 1;
+                if (dayNumber > 0 && dayNumber <= daysInMonth)
+                {
+                    labelDay.Text = dayNumber.ToString();
+
+                    DateTime noteDate = new DateTime(month.Year, month.Month, dayNumber);
+                    List<NoteEntry> notes = calendar.GetEntriesForDate(noteDate);
+
+                    if (notes.Count > 0)
+                    {
+                        int yOffset = 0;
+                        foreach (NoteEntry note in notes)
+                        {
+                            string[] words = note.Note.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                            string preview = string.Join(" ", words.Take(3));
+                            if (words.Length > 3)
+                            {
+                                preview += "...";
+                            }
+
+                            Label noteLabel = new Label();
+                            noteLabel.Text = "• " + preview;
+                            noteLabel.Font = new Font("Segoe UI", 8, FontStyle.Italic);
+                            noteLabel.AutoSize = true;
+                            noteLabel.Location = new Point(0, yOffset);
+                            notesPreviewPanel.Controls.Add(noteLabel);
+
+                            yOffset += 15;
+                        }
+                    }
+
+                }
+                else
+                {
+                    labelDay.Text = "";
+                }
             }
         }
+
 
 
         private void nextButton_Click(object sender, EventArgs e)
         {
             currentMonth = currentMonth.AddMonths(1);
             UpdateMonthLabel();
-            CreatePanelsForMonth(currentMonth);
+            UpdatePanelsForMonth(currentMonth);
         }
 
         private void previousButton_Click(object sender, EventArgs e)
         {
             currentMonth = currentMonth.AddMonths(-1);
             UpdateMonthLabel();
-            CreatePanelsForMonth(currentMonth);
+            UpdatePanelsForMonth(currentMonth);
         }
 
         private void handEnter(object sender, EventArgs e)

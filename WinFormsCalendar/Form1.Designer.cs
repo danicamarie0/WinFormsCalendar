@@ -47,6 +47,8 @@
             // 
             // flowLayoutPanel1
             // 
+            flowLayoutPanel1.BackgroundImage = (Image)resources.GetObject("flowLayoutPanel1.BackgroundImage");
+            flowLayoutPanel1.BackgroundImageLayout = ImageLayout.Stretch;
             flowLayoutPanel1.BorderStyle = BorderStyle.FixedSingle;
             flowLayoutPanel1.Location = new Point(12, 169);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
@@ -64,8 +66,10 @@
             // label2
             // 
             label2.AutoSize = true;
+            label2.BackColor = Color.Sienna;
             label2.BorderStyle = BorderStyle.FixedSingle;
             label2.Font = new Font("Smack Boom", 11F);
+            label2.ForeColor = Color.LemonChiffon;
             label2.Location = new Point(54, 134);
             label2.Name = "label2";
             label2.Size = new Size(38, 22);
@@ -75,8 +79,10 @@
             // label3
             // 
             label3.AutoSize = true;
+            label3.BackColor = Color.Sienna;
             label3.BorderStyle = BorderStyle.FixedSingle;
             label3.Font = new Font("Smack Boom", 11F);
+            label3.ForeColor = Color.LemonChiffon;
             label3.Location = new Point(179, 134);
             label3.Name = "label3";
             label3.Size = new Size(43, 22);
@@ -86,8 +92,10 @@
             // label4
             // 
             label4.AutoSize = true;
+            label4.BackColor = Color.Sienna;
             label4.BorderStyle = BorderStyle.FixedSingle;
             label4.Font = new Font("Smack Boom", 11F);
+            label4.ForeColor = Color.LemonChiffon;
             label4.Location = new Point(307, 134);
             label4.Name = "label4";
             label4.Size = new Size(46, 22);
@@ -97,8 +105,10 @@
             // label5
             // 
             label5.AutoSize = true;
+            label5.BackColor = Color.Sienna;
             label5.BorderStyle = BorderStyle.FixedSingle;
             label5.Font = new Font("Smack Boom", 11.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label5.ForeColor = Color.LemonChiffon;
             label5.Location = new Point(431, 134);
             label5.Name = "label5";
             label5.Size = new Size(42, 22);
@@ -108,8 +118,10 @@
             // label6
             // 
             label6.AutoSize = true;
+            label6.BackColor = Color.Sienna;
             label6.BorderStyle = BorderStyle.FixedSingle;
             label6.Font = new Font("Smack Boom", 11.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label6.ForeColor = Color.LemonChiffon;
             label6.Location = new Point(562, 134);
             label6.Name = "label6";
             label6.Size = new Size(48, 22);
@@ -119,8 +131,10 @@
             // label7
             // 
             label7.AutoSize = true;
+            label7.BackColor = Color.Sienna;
             label7.BorderStyle = BorderStyle.FixedSingle;
             label7.Font = new Font("Smack Boom", 11.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label7.ForeColor = Color.LemonChiffon;
             label7.Location = new Point(683, 134);
             label7.Name = "label7";
             label7.Size = new Size(32, 22);
@@ -130,8 +144,10 @@
             // label8
             // 
             label8.AutoSize = true;
+            label8.BackColor = Color.Sienna;
             label8.BorderStyle = BorderStyle.FixedSingle;
             label8.Font = new Font("Smack Boom", 11.2499981F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label8.ForeColor = Color.LemonChiffon;
             label8.Location = new Point(809, 134);
             label8.Name = "label8";
             label8.Size = new Size(39, 22);
@@ -141,8 +157,9 @@
             // label9
             // 
             label9.AutoSize = true;
+            label9.BackColor = Color.Transparent;
             label9.Font = new Font("Sweet Cupcake alt demo", 48F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label9.ForeColor = SystemColors.ControlText;
+            label9.ForeColor = Color.Yellow;
             label9.Location = new Point(562, 18);
             label9.Name = "label9";
             label9.Size = new Size(187, 78);
@@ -152,6 +169,7 @@
             // 
             // nextButton
             // 
+            nextButton.BackColor = Color.Transparent;
             nextButton.Image = (Image)resources.GetObject("nextButton.Image");
             nextButton.Location = new Point(849, 775);
             nextButton.Name = "nextButton";
@@ -165,6 +183,7 @@
             // 
             // previousButton
             // 
+            previousButton.BackColor = Color.Transparent;
             previousButton.Image = (Image)resources.GetObject("previousButton.Image");
             previousButton.Location = new Point(719, 775);
             previousButton.Name = "previousButton";
@@ -180,7 +199,9 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(983, 895);
+            BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
+            BackgroundImageLayout = ImageLayout.None;
+            ClientSize = new Size(994, 853);
             Controls.Add(previousButton);
             Controls.Add(nextButton);
             Controls.Add(label9);
