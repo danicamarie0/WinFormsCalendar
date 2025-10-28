@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(NoteForm));
             dataGridView1 = new DataGridView();
             labelDate = new Label();
             buttonAdd = new Button();
@@ -43,16 +44,19 @@
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.AllowUserToOrderColumns = true;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridView1.BackgroundColor = Color.LemonChiffon;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(36, 75);
+            dataGridView1.Location = new Point(73, 75);
             dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(765, 513);
+            dataGridView1.Size = new Size(720, 304);
             dataGridView1.TabIndex = 0;
             // 
             // labelDate
             // 
             labelDate.AutoSize = true;
+            labelDate.BackColor = Color.Transparent;
             labelDate.Font = new Font("Sweet Cupcake alt demo", 21.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            labelDate.ForeColor = Color.Gold;
             labelDate.ImageAlign = ContentAlignment.MiddleLeft;
             labelDate.Location = new Point(73, 25);
             labelDate.Name = "labelDate";
@@ -63,13 +67,14 @@
             // 
             // buttonAdd
             // 
+            buttonAdd.BackColor = Color.Transparent;
             buttonAdd.Font = new Font("Smack Boom", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             buttonAdd.Location = new Point(11, 13);
             buttonAdd.Name = "buttonAdd";
             buttonAdd.Size = new Size(36, 22);
             buttonAdd.TabIndex = 2;
             buttonAdd.Text = "+";
-            buttonAdd.UseVisualStyleBackColor = true;
+            buttonAdd.UseVisualStyleBackColor = false;
             buttonAdd.Click += buttonAdd_Click;
             // 
             // buttonDelete
@@ -97,6 +102,7 @@
             // 
             // panel1
             // 
+            panel1.BackColor = Color.Transparent;
             panel1.Controls.Add(buttonSave);
             panel1.Controls.Add(buttonDelete);
             panel1.Controls.Add(buttonAdd);
@@ -110,6 +116,9 @@
             AcceptButton = buttonSave;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoValidate = AutoValidate.EnablePreventFocusChange;
+            BackColor = Color.LightYellow;
+            BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             CancelButton = buttonDelete;
             ClientSize = new Size(884, 653);
             Controls.Add(panel1);

@@ -32,28 +32,37 @@ namespace WinFormsCalendar
                 labelDay.Font = new Font("Smack Boom", 11);
                 labelDay.AutoSize = true;
                 labelDay.Location = new Point(5, 5);
+                labelDay.Click += (s, e) => OpenNotesForPanel(panel);
                 panel.Controls.Add(labelDay);
+
 
                 Panel notesPreviewPanel = new Panel();
                 notesPreviewPanel.Name = "notesPreview";
                 notesPreviewPanel.Location = new Point(5, 25);
                 notesPreviewPanel.Size = new Size(110, 80);
                 notesPreviewPanel.AutoScroll = true;
+                notesPreviewPanel.Click += (s, e) => OpenNotesForPanel(panel);
                 panel.Controls.Add(notesPreviewPanel);
 
-                int panelIndex = i;
-                panel.Click += (s, e) =>
+                panel.Click += (s, e) => OpenNotesForPanel(panel);
+                panel.MouseEnter += (s, e) =>
+                {
+                    panel.BackColor = Color.LightBlue;
+                };
+
+                panel.MouseLeave += (s, e) =>
                 {
                     Label dayLabel = panel.Controls["labelDay"] as Label;
                     if (!string.IsNullOrEmpty(dayLabel.Text))
                     {
                         int day = int.Parse(dayLabel.Text);
                         DateTime noteDate = new DateTime(currentMonth.Year, currentMonth.Month, day);
-                        using (NoteForm nf = new NoteForm(noteDate, calendar))
-                        {
-                            nf.ShowDialog();
-                            UpdatePanelsForMonth(currentMonth);
-                        }
+                        List<NoteEntry> notes = calendar.GetEntriesForDate(noteDate);
+                        panel.BackColor = notes.Count > 0 ? Color.LightYellow : Color.White;
+                    }
+                    else
+                    {
+                        panel.BackColor = Color.White;
                     }
                 };
 
@@ -61,6 +70,8 @@ namespace WinFormsCalendar
                 dayPanels.Add(panel);
             }
         }
+    
+                   
                 
 
         private void UpdateMonthLabel()
@@ -80,7 +91,7 @@ namespace WinFormsCalendar
                 Label labelDay = panel.Controls["labelDay"] as Label;
                 Panel notesPreviewPanel = panel.Controls["notesPreview"] as Panel;
 
-                notesPreviewPanel.Controls.Clear(); // clear old previews
+                notesPreviewPanel.Controls.Clear(); 
 
                 int dayNumber = i - startDayOfWeek + 1;
                 if (dayNumber > 0 && dayNumber <= daysInMonth)
@@ -111,12 +122,32 @@ namespace WinFormsCalendar
 
                             yOffset += 15;
                         }
+
+                        panel.BackColor = Color.LightYellow;
+
                     }
 
                 }
                 else
                 {
                     labelDay.Text = "";
+                    notesPreviewPanel.Controls.Clear();
+                    panel.BackColor = Color.White;
+                }
+            }
+        }
+
+        private void OpenNotesForPanel(Panel panel)
+        {
+            Label dayLabel = panel.Controls["labelDay"] as Label;
+            if (!string.IsNullOrEmpty(dayLabel.Text))
+            {
+                int day = int.Parse(dayLabel.Text);
+                DateTime noteDate = new DateTime(currentMonth.Year, currentMonth.Month, day);
+                using (NoteForm nf = new NoteForm(noteDate, calendar))
+                {
+                    nf.ShowDialog();
+                    UpdatePanelsForMonth(currentMonth);
                 }
             }
         }
