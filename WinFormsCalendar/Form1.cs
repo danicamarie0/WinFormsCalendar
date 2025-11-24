@@ -14,6 +14,33 @@ namespace WinFormsCalendar
             UpdatePanelsForMonth(currentMonth);
         }
 
+        public class TransparentPanel : Panel
+        {
+            public TransparentPanel()
+            {
+                this.SetStyle(ControlStyles.SupportsTransparentBackColor, true);
+                this.BackColor = Color.Transparent;
+            }
+
+            //protected override void OnPaintBackground(PaintEventArgs e)
+            //{
+            //    if (this.Parent != null)
+            //    {
+            //        Graphics g = e.Graphics;
+            //        Rectangle rect = new Rectangle(this.Location, this.Size);
+            //        g.TranslateTransform(-this.Left, -this.Top);
+            //        PaintEventArgs pe = new PaintEventArgs(g, rect);
+            //        InvokePaintBackground(this.Parent, pe);
+            //        InvokePaint(this.Parent, pe);
+            //        g.TranslateTransform(this.Left, this.Top);
+            //    }
+            //    else
+            //    {
+            //        base.OnPaintBackground(e);
+            //    }
+            //}
+        }
+
         private void CreateDayPanels()
         {
             flowLayoutPanel1.Controls.Clear();
@@ -21,7 +48,7 @@ namespace WinFormsCalendar
 
             for (int i = 0; i < 35; i++)
             {
-                Panel panel = new Panel();
+                Panel panel = new TransparentPanel();
                 panel.BorderStyle = BorderStyle.FixedSingle;
                 panel.Size = new Size(120, 110);
                 panel.Margin = new Padding(5);
@@ -47,7 +74,8 @@ namespace WinFormsCalendar
                 panel.Click += (s, e) => OpenNotesForPanel(panel);
                 panel.MouseEnter += (s, e) =>
                 {
-                    panel.BackColor = Color.LightBlue;
+                    //panel.BackColor = Color.Transparent;
+                    panel.BackColor = Color.FromArgb(120, Color.LightYellow);
                 };
 
                 panel.MouseLeave += (s, e) =>
@@ -58,11 +86,11 @@ namespace WinFormsCalendar
                         int day = int.Parse(dayLabel.Text);
                         DateTime noteDate = new DateTime(currentMonth.Year, currentMonth.Month, day);
                         List<NoteEntry> notes = calendar.GetEntriesForDate(noteDate);
-                        panel.BackColor = notes.Count > 0 ? Color.LightYellow : Color.White;
+                        panel.BackColor = notes.Count > 0 ? Color.LightYellow : Color.Transparent;
                     }
                     else
                     {
-                        panel.BackColor = Color.White;
+                        panel.BackColor = Color.Transparent;
                     }
                 };
 
@@ -132,7 +160,7 @@ namespace WinFormsCalendar
                 {
                     labelDay.Text = "";
                     notesPreviewPanel.Controls.Clear();
-                    panel.BackColor = Color.White;
+                    panel.BackColor = Color.Transparent;
                 }
             }
         }

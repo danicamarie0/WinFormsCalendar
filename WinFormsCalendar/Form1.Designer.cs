@@ -47,7 +47,7 @@
             // 
             // flowLayoutPanel1
             // 
-            flowLayoutPanel1.BackgroundImage = (Image)resources.GetObject("flowLayoutPanel1.BackgroundImage");
+            flowLayoutPanel1.BackColor = Color.Transparent;
             flowLayoutPanel1.BackgroundImageLayout = ImageLayout.Stretch;
             flowLayoutPanel1.BorderStyle = BorderStyle.FixedSingle;
             flowLayoutPanel1.Location = new Point(12, 169);
